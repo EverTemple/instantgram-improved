@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Instantgram Hotkey Downloader",
+  "version": "1.4.0",
+  "description": "Extract Instagram image/video with a hotkey, open it in a new tab, and download it.",
+  "permissions": [
+    "downloads",
+    "tabs",
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*"
+  ],
+  "commands": {
+    "grab-media": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Extract and download Instagram media (set global shortcut in chrome://extensions/shortcuts)"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "instantgram_bundle.js",
+        "instantgram.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Instantgram Hotkey Downloader"
+  }
+}
